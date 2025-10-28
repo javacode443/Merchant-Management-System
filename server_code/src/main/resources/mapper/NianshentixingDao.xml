@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.NianshentixingDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.NianshentixingEntity" id="nianshentixingMap">
+        <result property="xukezhengbianhao" column="xukezhengbianhao"/>
+        <result property="gongsimingcheng" column="gongsimingcheng"/>
+        <result property="fadingdaibiaoren" column="fadingdaibiaoren"/>
+        <result property="gongsidizhi" column="gongsidizhi"/>
+        <result property="zhucezijin" column="zhucezijin"/>
+        <result property="leixing" column="leixing"/>
+        <result property="jingyingfanwei" column="jingyingfanwei"/>
+        <result property="shoucifazhengri" column="shoucifazhengri"/>
+        <result property="youxiaoqi" column="youxiaoqi"/>
+        <result property="tixingriqi" column="tixingriqi"/>
+        <result property="tixingneirong" column="tixingneirong"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.NianshentixingView" >
+
+		SELECT  nianshentixing.* FROM nianshentixing  nianshentixing 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.NianshentixingView" >
+		SELECT * FROM nianshentixing  nianshentixing <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
